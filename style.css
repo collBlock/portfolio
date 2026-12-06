@@ -210,3 +210,51 @@
 }
 
 @media (min-width:500px) and (max-width:700px) and (max-height:720px){.home-fold .showcase-image{max-height:max(110px,calc(100dvh - 398px))}}
+
+
+/* Mobile cover: two-line masthead, full-bleed still, compact footer. */
+@media(max-width:700px){
+  .home-fold .opening{padding-block:clamp(15px,3.2dvh,26px) 16px}
+  .home-fold .opening h1{
+    font-size:clamp(32px,10.6vw,57px);
+    line-height:.97;
+    text-wrap:initial;
+    letter-spacing:-.055em
+  }
+  .home-fold .opening h1 br{display:initial}
+  .home-fold .name-space{display:none}
+  .home-fold .intro{margin-top:11px}
+  .home-fold .intro p{font-size:clamp(12px,3.5vw,15px)}
+  .home-fold .intro .mobile-motto{
+    font:650 clamp(14px,3.8vw,16px)/1.35 var(--phone-font);
+    margin-top:6px
+  }
+  .home-fold .showcase{margin-block:auto}
+  .home-fold .showcase>.wrap{
+    grid-template-columns:minmax(0,1fr) max-content 44px max(0px,calc(var(--gutter) - 12px));
+    column-gap:4px
+  }
+  .home-fold .showcase-image{
+    aspect-ratio:1.55;
+    max-height:max(126px,calc(100dvh - clamp(365px,60vw,440px)))
+  }
+  .home-fold .showcase-image img[src$="/pitch/01.avif"]{object-position:18% 50%}
+  .home-fold #showcase-count,.home-fold .showcase-toggle:not([hidden]){align-self:center}
+  .home-fold .mobile-work-cta{padding-block:6px 12px}
+  .home-fold .mobile-home-nav{margin-top:0}
+}
+@media(max-width:700px) and (min-height:720px){
+  .home-fold .showcase-image{aspect-ratio:1.23}
+}
+@media(max-width:700px) and (max-height:600px){
+  .home-fold .opening{padding-block:12px}
+  .home-fold .opening h1{font-size:clamp(28px,9vw,44px)}
+  .home-fold .intro{margin-top:8px}
+  .home-fold .mobile-work-cta{padding-block:0 4px}
+}
+@media(max-width:700px) and (max-height:500px){
+  .home-fold .showcase-image{max-height:max(95px,calc(100dvh - 352px))}
+}
+
+
+@media(min-width:500px) and (max-width:700px){.home-fold .showcase-image{max-height:max(95px,calc(100dvh - 481px))}}
