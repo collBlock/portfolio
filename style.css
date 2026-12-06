@@ -271,10 +271,7 @@
 .top nav a,.case-back,.case-watch,.intro a,.bottom a{min-height:28px;display:inline-flex;align-items:center}
 .top nav a[aria-current],.home .mobile-home-nav a[aria-current]{color:var(--signal)}
 .project-row h3{margin:0}
-.work-filters button,.work-filters .tone-icon{min-height:36px}
-.work-filters .tone-icon{display:inline-flex;gap:6px;align-items:center;justify-content:center}
 .work-filters button:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
-.work-filters>div{flex-wrap:wrap}
 .release-label{white-space:nowrap}
 .credit-grid{align-items:start}
 .credit-group h3{min-height:2em}
@@ -358,4 +355,9 @@
 @media(min-width:1500px) and (min-height:951px) and (max-height:1160px){
   .home .opening{padding-block:58px 42px}
   .home .showcase-image{aspect-ratio:2.24}
+}
+
+@media(max-width:375px){
+  .work-filters:not([hidden]){column-gap:5px!important}
+  .work-filters>div{gap:4px}
 }
