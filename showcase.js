@@ -9,7 +9,7 @@ function allowed(){return !paused&&!inside&&!document.hidden&&frames.length>1}
 function schedule(){clearTimeout(timer);if(allowed())timer=setTimeout(advance,6200)}
 async function advance(){
  const id=++seq,n=(current+1)%frames.length,other=1-layer,im=imgs[other],[name,slug,src,w,h]=frames[n];
- im.src=src; im.width=w;im.height=h;
+ im.dataset.frame=slug; im.src=src; im.width=w;im.height=h;
  try{await im.decode()}catch{schedule();return}
  if(id!==seq||!allowed())return;
  im.alt='Кадр из проекта «'+name+'»';im.removeAttribute('aria-hidden');imgs[layer].setAttribute('aria-hidden','true');

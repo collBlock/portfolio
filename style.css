@@ -238,13 +238,19 @@
     aspect-ratio:1.55;
     max-height:max(126px,calc(100dvh - clamp(365px,60vw,440px)))
   }
-  .home-fold .showcase-image img[src$="/pitch/01.avif"]{object-position:18% 50%}
+  /* Per-still framing keeps the crop on the active image during the crossfade. */
+  .home-fold .showcase-image img[data-frame="pitch"]{object-position:18% 50%}
+  .home-fold .showcase-image img[data-frame="v-serdtse"]{object-position:68% 48%}
+  .home-fold .showcase-image img[data-frame="pieta"]{object-position:50% 63%}
+  .home-fold .showcase-image img[data-frame="kino-reels"]{object-position:60% 51%}
+  .home-fold .showcase-image img[data-frame="no-sides"]{object-position:55% 40%}
+  .home-fold .showcase-image img[data-frame="davai-miritsya"]{object-position:39% 48%}
   .home-fold #showcase-count,.home-fold .showcase-toggle:not([hidden]){align-self:center}
   .home-fold .mobile-work-cta{padding-block:6px 12px}
   .home-fold .mobile-home-nav{margin-top:0}
 }
 @media(max-width:700px) and (min-height:720px){
-  .home-fold .showcase-image{aspect-ratio:1.23}
+  .home-fold .showcase-image{aspect-ratio:1.48}
 }
 @media(max-width:700px) and (max-height:600px){
   .home-fold .opening{padding-block:12px}
