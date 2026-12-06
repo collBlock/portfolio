@@ -104,3 +104,6 @@
   .gallery-head button,.gallery-controls button{width:44px;height:44px;flex:none}
   .gallery-head h2{font-weight:750;overflow-wrap:anywhere}
 }
+
+.project-note{display:block;color:var(--muted);font:500 12px/1.35 Arial,sans-serif;letter-spacing:0;margin-top:5px}
+@media (max-width:700px){.project-note{font-family:var(--phone-font,system-ui,sans-serif)}}
