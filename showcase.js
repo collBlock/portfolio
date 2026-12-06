@@ -1,5 +1,5 @@
 'use strict';
-const frames=[["НГУЕН · В сердце","v-serdtse","assets/projects/selected/klipchik-8d24f05ce5f95e8e454a.avif",1600,670],["Пьета","pieta","assets/projects/mariya/01.avif",1600,900],["Киноэтюды","kino-reels","assets/projects/v-kredit/01.avif",1600,670],["No Sides","no-sides","assets/projects/aaron/02.avif",1600,670],["НГУЕН · Давай мириться","davai-miritsya","assets/projects/selected/mirit-sya-3e84fb23aab6e0a5e0b2.avif",1600,670]];
+const frames=[["Питч","pitch","assets/projects/pitch/01.avif",1920,1080],["НГУЕН · В сердце","v-serdtse","assets/projects/selected/klipchik-8d24f05ce5f95e8e454a.avif",1600,670],["Пьета","pieta","assets/projects/mariya/01.avif",1600,900],["Киноэтюды","kino-reels","assets/projects/v-kredit/01.avif",1600,670],["No Sides","no-sides","assets/projects/aaron/02.avif",1600,670],["НГУЕН · Давай мириться","davai-miritsya","assets/projects/selected/mirit-sya-3e84fb23aab6e0a5e0b2.avif",1600,670]];
 const link=document.getElementById('showcase-link'), title=document.getElementById('showcase-title'), toggle=document.getElementById('showcase-toggle'), count=document.getElementById('showcase-count');
 const imgs=[...link.querySelectorAll('img')], motion=matchMedia('(prefers-reduced-motion: reduce)');
 let current=0, layer=0, timer, paused=motion.matches, seq=0, inside=false;

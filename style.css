@@ -186,7 +186,7 @@
     min-height:calc(100vh - var(--mobile-header));
     min-height:calc(100dvh - var(--mobile-header));
     display:grid;
-    grid-template-rows:minmax(min-content,1.5fr) auto minmax(20px,1fr) auto
+    grid-template-rows:minmax(min-content,1.1fr) auto minmax(min-content,1.15fr) auto
   }
   .home-fold .opening{grid-row:1;align-self:end;padding-block:22px 18px}
   .home-fold .opening h1{font-size:clamp(26px,7.8vw,48px)}
@@ -197,3 +197,6 @@
 }
 
 @media(max-width:700px){.home-fold .mobile-home-nav a:first-child::after{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin:0 0 3px 6px}}
+
+.mobile-motto{display:none}
+@media(max-width:700px){.home-fold .mobile-motto{display:block;grid-row:3;align-self:center;margin-block:0;padding-block:clamp(17px,3.8vh,34px);font:760 clamp(25px,7vw,44px)/1.08 var(--phone-font);letter-spacing:-.05em;color:var(--ink)}.home-fold .mobile-motto span{color:var(--signal)}}
