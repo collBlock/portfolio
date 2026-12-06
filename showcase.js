@@ -16,7 +16,7 @@ async function advance(){
  im.classList.add('is-visible');imgs[layer].classList.remove('is-visible');
  current=n;layer=other;link.href=title.href='projects/'+slug+'.html';title.querySelector('span').textContent=name;count.textContent=formatted(n+1)+' / '+formatted(frames.length);schedule();
 }
-function update(){toggle.textContent=paused?'Автопоказ':'Пауза';toggle.setAttribute('aria-label',paused?'Включить автоматическую смену кадров':'Приостановить автоматическую смену кадров');stop();schedule()}
+function update(){toggle.dataset.paused=String(paused);toggle.textContent=paused?'Автопоказ':'Пауза';toggle.setAttribute('aria-label',paused?'Включить автоматическую смену кадров':'Приостановить автоматическую смену кадров');stop();schedule()}
 toggle.hidden=frames.length<2;toggle.addEventListener('click',()=>{paused=!paused;update()});
 link.addEventListener('focus',()=>{inside=true;stop()});link.addEventListener('blur',()=>{inside=false;schedule()});
 document.addEventListener('visibilitychange',()=>{stop();schedule()});
