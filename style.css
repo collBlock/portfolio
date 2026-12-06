@@ -176,3 +176,24 @@
 }
 .prose-space{display:none}
 @media(max-width:700px){.home .prose-space{display:inline}}
+
+
+/* Mobile home: a complete first screen before the work grid. */
+@media(max-width:700px){
+  .home{--mobile-header:56px}
+  .home .top{min-height:var(--mobile-header)}
+  .home-fold{
+    min-height:calc(100vh - var(--mobile-header));
+    min-height:calc(100dvh - var(--mobile-header));
+    display:grid;
+    grid-template-rows:minmax(min-content,1.5fr) auto minmax(20px,1fr) auto
+  }
+  .home-fold .opening{grid-row:1;align-self:end;padding-block:22px 18px}
+  .home-fold .opening h1{font-size:clamp(26px,7.8vw,48px)}
+  .home-fold .showcase{grid-row:2}
+  .home-fold .showcase-image{aspect-ratio:2.06;background:var(--paper)}
+  .home-fold .showcase-image img{object-fit:cover}
+  .home-fold .mobile-home-nav{grid-row:4;width:100%;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+}
+
+@media(max-width:700px){.home-fold .mobile-home-nav a:first-child::after{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin:0 0 3px 6px}}
