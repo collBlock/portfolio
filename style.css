@@ -275,7 +275,7 @@
 .release-label{white-space:nowrap}
 .credit-grid{align-items:start}
 .credit-group h3{min-height:2em}
-.case-credits{color:var(--muted);font:12px/1.6 Manrope,Arial,sans-serif;margin:14px 0 0}
+.case-credits{color:var(--muted);font-family:inherit;font-size:13px;font-weight:400;line-height:1.55;margin:14px 0 0}
 .case-contact{padding-block:20px 0}
 .case-contact a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--signal);font-weight:700;font-size:14px}
 .case-contact a:hover{text-decoration:underline;text-underline-offset:4px}
