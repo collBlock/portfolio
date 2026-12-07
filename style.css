@@ -361,3 +361,23 @@
   .work-filters:not([hidden]){column-gap:5px!important}
   .work-filters>div{gap:4px}
 }
+
+/* Keep the home navigation within reach on desktop without changing the mobile fold. */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  html:has(body.home) { scroll-padding-block-start: 89px; }
+  .home > .top {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    background: var(--paper);
+  }
+  .home > .top::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    box-shadow: 0 0 0 100vmax var(--paper);
+    clip-path: inset(0 -100vmax);
+    pointer-events: none;
+  }
+}
