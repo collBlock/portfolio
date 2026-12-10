@@ -7,7 +7,7 @@
     try{sessionStorage.setItem('portfolio-catalog-v1-return','1')}catch{}
   });
   if(d&&typeof d.showModal==='function'&&cards.length){
-    const frame=$('gallery-frame'),img=$('gallery-img'),zin=$('gallery-in'),zout=$('gallery-out');
+    const frame=$('gallery-frame'),img=$('gallery-img');
     let i=0,opened,scale=1,x=0,y=0;
     let gesture=null;const pointers=new Map();
     const idx=(k,n)=>String(k+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
@@ -21,10 +21,6 @@
       x=clamp(x,-maxX,maxX);y=clamp(y,-maxY,maxY);
       img.style.transform='translate('+x+'px,'+y+'px) scale('+scale+')';
       frame.toggleAttribute('data-zoomed',scale>1);
-      if(scale<=1&&document.activeElement===zout)zin.focus();
-      if(scale>=4&&document.activeElement===zin)zout.focus();
-      zout.disabled=scale<=1;zin.disabled=scale>=4;
-      $('gallery-scale').value=Math.round(scale*100)+'%';
     }
     function zoom(next,anchor){
       const old=scale;scale=clamp(next,1,4);
@@ -60,7 +56,6 @@
     }));
     $('gallery-close').onclick=()=>d.close();
     $('gallery-prev').onclick=()=>show(i-1);$('gallery-next').onclick=()=>show(i+1);
-    zin.onclick=()=>zoom(scale*1.5);zout.onclick=()=>zoom(scale/1.5);
     img.addEventListener('load',paint);img.draggable=false;
     const ro=new ResizeObserver(()=>{if(d.open)paint()});ro.observe(frame);
     d.addEventListener('keydown',e=>{
