@@ -12,6 +12,10 @@
   const link=byId('showcase-link'), title=byId('showcase-title'),toggle=byId('showcase-toggle'), count=byId('showcase-count'),controls=byId('showcase-controls');
   const showcase=link.closest('.showcase'), imgs=[...link.querySelectorAll('img')], motion=matchMedia('(prefers-reduced-motion: reduce)');
   const announce=document.createElement('span');announce.className='visually-hidden';announce.setAttribute('role','status');showcase.append(announce);
+  const pitchMobile=matchMedia('(max-width: 650px)');
+  const pitchOriginal='assets/projects/pitch/01.avif', pitchCover='assets/cards/pitch-mobile.webp';
+  const pitchSource=()=>pitchMobile.matches?pitchCover:pitchOriginal;
+  pitchMobile.addEventListener('change',()=>imgs.forEach(im=>{if(im.dataset.frame==='pitch')im.src=pitchSource();}));
   const firstFrame=imgs[0];
   const firstSrcset=firstFrame.getAttribute('srcset'), firstSizes=firstFrame.getAttribute('sizes');
   let current=0,wanted=0,layer=0,timer,paused=motion.matches, seq=0,focusHold=false,start=null, suppressClick=false;
@@ -32,7 +36,7 @@
       im.removeAttribute('srcset');
       im.removeAttribute('fetchpriority');
     }
-    im.src=src;
+    im.src=slug==='pitch'?pitchSource():src;
     try{await im.decode()}catch{
       if(id===seq){wanted=current;if(user)announce.textContent='Не удалось загрузить кадр';schedule()}
       return;
