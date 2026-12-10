@@ -1,27 +1,38 @@
 'use strict';
 {
   const frames=[
-    ["Питч","pitch","assets/projects/pitch/01.avif",1920,1080,"Двое мужчин разговаривают в офисном коридоре, один в фиолетовом шарфе"],
-    ["НГУЕН · В сердце","v-serdtse","assets/projects/selected/klipchik-8d24f05ce5f95e8e454a.avif",1600,670,"Девушка смотрит на мужчину на берегу, на фоне воды и зелени"],
-    ["Пьета","pieta","assets/projects/mariya/01.avif",1600,900,"Фигура в холодном свете между каменными колоннами, перед ней красный постамент"],
-    ["Киноэтюды","kino-reels","assets/projects/v-kredit/01.avif",1600,670,"Женщина за столом у большого окна с растениями"],
-    ["No Sides","no-sides","assets/projects/aaron/02.avif",1600,670,"Крупный план мужчины на фоне серого неба и металлических перил"],
-    ["НГУЕН · Давай мириться","davai-miritsya","assets/projects/selected/mirit-sya-3e84fb23aab6e0a5e0b2.avif",1600,670,"Мужчина у жёлтых поручней в салоне городского транспорта"]
+    ["Пьета","pieta","assets/projects/mariya/01.avif",1600,900,"Фигура в холодном свете между каменными колоннами, перед ней красный постамент","Короткий метр"],
+    ["НГУЕН · В сердце","v-serdtse","assets/projects/selected/klipchik-8d24f05ce5f95e8e454a.avif",1600,670,"Девушка смотрит на мужчину на берегу, на фоне воды и зелени","Музыкальный клип"],
+    ["Питч","pitch","assets/projects/pitch/01.avif",1920,1080,"Двое мужчин разговаривают в офисном коридоре, один в фиолетовом шарфе","Короткий метр"],
+    ["Киноэтюды","kino-reels","assets/projects/v-kredit/01.avif",1600,670,"Женщина за столом у большого окна с растениями","Подборка кадров"],
+    ["No Sides","no-sides","assets/projects/aaron/02.avif",1600,670,"Крупный план мужчины на фоне серого неба и металлических перил","Короткий метр"],
+    ["НГУЕН · Давай мириться","davai-miritsya","assets/projects/selected/mirit-sya-3e84fb23aab6e0a5e0b2.avif",1600,670,"Мужчина у жёлтых поручней в салоне городского транспорта","Музыкальный клип"]
   ];
   const byId=id=>document.getElementById(id);
   const link=byId('showcase-link'), title=byId('showcase-title'),toggle=byId('showcase-toggle'), count=byId('showcase-count'),controls=byId('showcase-controls');
   const showcase=link.closest('.showcase'), imgs=[...link.querySelectorAll('img')], motion=matchMedia('(prefers-reduced-motion: reduce)');
   const announce=document.createElement('span');announce.className='visually-hidden';announce.setAttribute('role','status');showcase.append(announce);
+  const firstFrame=imgs[0];
+  const firstSrcset=firstFrame.getAttribute('srcset'), firstSizes=firstFrame.getAttribute('sizes');
   let current=0,wanted=0,layer=0,timer,paused=motion.matches, seq=0,focusHold=false,start=null, suppressClick=false;
   const formatted=i=>String(i).padStart(2,'0');
   function allowed(){return !paused&&!focusHold&&!document.hidden}
-  function schedule(){clearTimeout(timer);if(allowed())timer=setTimeout(()=>show(current+1,false),6200)}
+  function schedule(){clearTimeout(timer);if(allowed())timer=setTimeout(()=>show(current+1,false),8000)}
   async function show(index,user){
     clearTimeout(timer);
-    const id=++seq,n=(index+frames.length)%frames.length,other=1-layer,im=imgs[other],[name,slug,src,w,h,alt]=frames[n];
+    const id=++seq,n=(index+frames.length)%frames.length,other=1-layer,im=imgs[other],[name,slug,src,w,h,alt,kind]=frames[n];
     wanted=n;
     if(n===current){schedule();return}
-    im.dataset.frame=slug; im.width=w;im.height=h;im.src=src;
+    im.dataset.frame=slug; im.width=w;im.height=h;
+    if(n===0 && firstSrcset){
+      im.sizes=firstSizes;
+      im.srcset=firstSrcset;
+    }else{
+      im.removeAttribute('sizes');
+      im.removeAttribute('srcset');
+      im.removeAttribute('fetchpriority');
+    }
+    im.src=src;
     try{await im.decode()}catch{
       if(id===seq){wanted=current;if(user)announce.textContent='Не удалось загрузить кадр';schedule()}
       return;
@@ -29,7 +40,11 @@
     if(id!==seq||(!user&&!allowed()))return;
     im.alt=alt;im.removeAttribute('aria-hidden');imgs[layer].setAttribute('aria-hidden','true');
     im.classList.add('is-visible');imgs[layer].classList.remove('is-visible');
-    current=n;layer=other;link.href=title.href='projects/'+slug+'.html';title.querySelector('span').textContent=name;
+    current=n;layer=other;
+    link.href=title.href='projects/'+slug+'.html';
+    link.setAttribute('aria-label','Открыть проект «'+name+'»');
+    byId('showcase-name').textContent=name;
+    byId('showcase-kind').textContent=kind;
     count.textContent=formatted(n+1)+' / '+formatted(frames.length);
     if(user)announce.textContent='Кадр '+(n+1)+' из '+frames.length+': '+name;
     schedule();
@@ -44,7 +59,10 @@
   controls.hidden=false;
   byId('showcase-prev').onclick=()=>step(-1);byId('showcase-next').onclick=()=>step(1);
   toggle.onclick=()=>{paused=!paused;focusHold=false;update()};
-  link.addEventListener('focus',()=>{focusHold=true;schedule()});link.addEventListener('blur',()=>{focusHold=false;schedule()});
+  for(const target of [link,title]){
+    target.addEventListener('focus',()=>{focusHold=true;schedule()});
+    target.addEventListener('blur',()=>{focusHold=false;schedule()});
+  }
   showcase.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
     e.preventDefault();step(e.key==='ArrowLeft'?-1:1);
@@ -73,7 +91,7 @@
     let n=0;
     for(const c of cards){const tags=c.dataset.tones.split(' ');c.hidden=!selected.every(t=>!t||tags.includes(t));if(!c.hidden)n++}
     for(const b of btns)b.setAttribute('aria-pressed',String(b.dataset.filter==='all'?!selected.some(Boolean):selected.includes(b.dataset.filter)));
-    document.getElementById('filter-count').textContent=n+' / '+cards.length;
+    document.getElementById('filter-count').textContent='Работ в подборке: '+n+' из '+cards.length;
     document.getElementById('work-empty').hidden=!!n;
   }
   filters.hidden=false;
@@ -104,7 +122,7 @@
     const back=performance.getEntriesByType('navigation')[0]?.type==='back_forward';
     if(returning||back)document.fonts.ready.then(()=>requestAnimationFrame(()=>restore(returning?read():history.state?.portfolioCatalog)));
   });
-  const nav=[...document.querySelectorAll('.home .top nav a,.mobile-home-nav a')];
+  const nav=[...document.querySelectorAll('.home .site-nav a')];
   const sections=['work','credits','about','contact'].map(x=>document.getElementById(x));
   let ticking=false;
   function active(){

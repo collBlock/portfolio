@@ -3,54 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#141414">
+<meta name="theme-color" content="#07080a">
 <title>Подготовка проекта к цветокоррекции | Сананда Долгопятов</title>
 <meta name="description" content="Как подготовить проект к цветокоррекции: авторский гайд Сананды Долгопятова по тримам и референсному видео в DaVinci Resolve.">
 <link rel="canonical" href="https://sananda.ru/preparation/">
-<link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css?v=qa-2">
-<style>
-.prep-header.top{grid-template-columns:1fr auto}
-.prep-back{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:650;font-size:13px;white-space:nowrap}
-.prep-back:hover,.prep-list a:hover{color:var(--signal)}
-.prep-back svg,.prep-list a svg{flex:none;color:var(--signal)}
-.prep-page{border-top:1px solid var(--line);padding-block:clamp(44px,6.6vw,93px) clamp(58px,8vw,104px)}
-.prep-column{max-width:780px}
-.prep-page .eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 15px}
-.prep-page h1{max-width:18ch;font-size:clamp(38px,5.1vw,76px);line-height:1;letter-spacing:-.06em;text-wrap:balance}
-.prep-page h1 span{color:var(--signal)}
-.prep-page .prep-intro{max-width:56ch;margin:17px 0 0;color:var(--muted);font-size:16px;line-height:1.55}
-.prep-list{margin:clamp(30px,5.5vw,62px) 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.prep-list li{border-bottom:1px solid var(--line);padding:11px 0 17px}
-.prep-list .prep-article-title{margin:0;font-size:clamp(17px,1.8vw,23px);line-height:1.28;letter-spacing:-.022em}
-.prep-list a{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:44px}
-.prep-list a:focus-visible,.prep-back:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
-.prep-list p{max-width:57ch;margin:5px 25px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
-@media(max-width:700px){
-  .prep-page h1{font-size:clamp(30px,8.5vw,52px);letter-spacing:-.05em;line-height:1.06}
-  .prep-page .prep-intro{margin-top:13px;font-size:15px}
-  .prep-list p{font-size:14px}
-}
-</style>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/icons/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="../style.css?v=glass-release-20261210">
+<script defer src="../prep.js?v=1"></script>
 </head>
-<body>
+<body class="prep">
 <a class="skip" href="#main">К содержанию</a>
-<header class="top wrap prep-header">
-  <a href="../" class="brand" aria-label="Сананда Долгопятов, главная"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="1" fill="none" stroke="currentColor"/><path d="M5 18L11 7h3L8 18zm7 0 6-11h3l-6 11z" fill="currentColor"/></svg><span>САНАНДА<br>ДОЛГОПЯТОВ</span></a>
-  <a class="prep-back" href="../"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 8H3m0 0 4-4M3 8l4 4"/></svg>На главную</a>
+<header class="top wrap">
+  <a href="../index.html" class="brand" aria-label="Сананда Долгопятов, главная"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M22.88 6.17A12 12 0 1 0 22.88 25.83" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" class="mark-accent" fill="currentColor"/></svg><span>Сананда<br>Долгопятов</span></a>
+  <nav class="site-nav glass" aria-label="Навигация">
+    <a href="../index.html#work">Работы</a>
+    <a href="../index.html#credits">Фильмография</a>
+    <a href="../preparation/index.html" aria-current="page">Подготовка</a>
+    <a href="../index.html#about">Обо мне</a>
+  </nav>
+  <a class="toplink" href="https://t.me/collblock" target="_blank" rel="noopener">
+    <span class="contact-long">Обсудить проект</span><span class="contact-short">Связаться</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+  </a>
 </header>
 <main id="main" class="prep-page" tabindex="-1">
-  <div class="wrap"><div class="prep-column">
-    <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Подготовка проекта</p>
-    <h1>Как передать проект на цветокоррекцию<span aria-hidden="true">.</span></h1>
-    <p class="prep-intro">Здесь будут собраны рекомендации по подготовке и передаче проектов на цветокоррекцию. Полный гайд пока в разработке</p>
-    <ul class="prep-list" aria-label="Материалы по подготовке проекта">
-      <li>
-        <h2 class="prep-article-title"><a href="https://teletype.in/@collblock/short-guide-trims_3" target="_blank" rel="noopener"><span>Как сделать тримы? Упрощенный гайд</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12 12 4M5 4h7v7"/></svg></a></h2>
-        <p>Как в DaVinci Resolve подготовить копию проекта, собрать тримы через Media Management и вывести референсное видео с таймкодами.</p>
-      </li>
-    </ul>
-  </div></div>
+  <div class="wrap">
+    <a class="prep-back" href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m5 5-5-5 5-5"/></svg>На главную</a>
+    <div class="prep-layout">
+      <div class="prep-head">
+        <p class="eyebrow">Подготовка</p>
+        <h1>Как передать проект на цветокоррекцию</h1>
+      </div>
+      <ol class="prep-steps" role="list">
+        <li>
+          <div class="prep-step">
+            <h2>Копия проекта</h2>
+            <p>Скопируйте проект и соберите исходники в одну папку. На цветокоррекцию уходит копия — оригинал остаётся у вас.</p>
+          </div>
+        </li>
+        <li class="prep-material">
+          <div class="prep-step">
+            <h2>Материал</h2>
+            <p>Выберите, как удобнее передать материал:</p>
+            <div class="prep-options" role="group" aria-label="Как передать материал">
+              <button type="button" class="prep-option" data-material="trims" aria-pressed="true" aria-controls="material-detail">
+                <span class="prep-option-title">Тримы</span>
+                <span class="prep-option-sub">фрагменты с запасом</span>
+              </button>
+              <button type="button" class="prep-option" data-material="sources" aria-pressed="false" aria-controls="material-detail">
+                <span class="prep-option-title">Все исходники</span>
+                <span class="prep-option-sub">папка + проект</span>
+              </button>
+              <button type="button" class="prep-option" data-material="montage" aria-pressed="false" aria-controls="material-detail">
+                <span class="prep-option-title">Монтаж в прорезе</span>
+                <span class="prep-option-sub">одним файлом</span>
+              </button>
+            </div>
+            <p class="prep-hint">Проверьте, что все файлы на месте.</p>
+          </div>
+
+          <div class="prep-guide" id="material-detail" aria-live="polite" aria-atomic="true">
+            <p class="eyebrow" id="material-eyebrow">Гайд</p>
+            <h2 id="material-title">Как сделать тримы в DaVinci Resolve</h2>
+            <p id="material-text">Пошаговая инструкция: подготовка копии проекта, сборка тримов через Media Management и вывод референсного видео с таймкодами.</p>
+            <a class="prep-guide-link" id="material-link" href="https://teletype.in/@collblock/short-guide-trims_3" target="_blank" rel="noopener">Открыть гайд<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <p class="prep-status" id="material-status" hidden></p>
+          </div>
+        </li>
+        <li>
+          <div class="prep-step">
+            <h2>Референсное видео</h2>
+            <p>Выведите референс с таймкодами: по нему видно, какой монтаж и какая версия кадра идут в работу.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <section class="prep-cta" aria-labelledby="prep-cta-title">
+      <div>
+        <h2 id="prep-cta-title">Есть вопросы по подготовке?</h2>
+        <p>Напишите в Telegram — подскажу, что нужно именно вашему проекту.</p>
+      </div>
+      <a class="cta" href="https://t.me/collblock" target="_blank" rel="noopener">Написать в Telegram<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </section>
+  </div>
 </main>
+<footer>
+  <div class="wrap">
+    <div class="bottom">
+      <span>Сананда Долгопятов · Колорист</span>
+      <div>
+        <a href="https://www.imdb.com/name/nm18928225/" target="_blank" rel="noopener">IMDb<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+        <a href="../index.html">На главную<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-5 5 5-5 5 5"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
