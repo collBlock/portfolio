@@ -7,6 +7,20 @@
     try{sessionStorage.setItem('portfolio-catalog-v1-return','1')}catch{}
   });
   if(d&&typeof d.showModal==='function'&&cards.length){
+    // One lightbox shell for every project and both page languages.
+    const labels=document.documentElement.lang==='en'
+      ? {close:'Close',previous:'Previous still',next:'Next still'}
+      : {close:'Закрыть',previous:'Предыдущий кадр',next:'Следующий кадр'};
+    d.innerHTML=`
+      <div class="gallery-shell">
+      <div class="gallery-head"><h2 id="gallery-title"></h2>
+        <button id="gallery-close" type="button" aria-label="${labels.close}" autofocus>×</button></div>
+      <div class="gallery-frame" id="gallery-frame"><img alt="" id="gallery-img"></div>
+      <div class="gallery-controls"><span id="gallery-count" aria-live="polite"></span>
+      <div class="gallery-arrows">
+        <button id="gallery-prev" type="button" aria-label="${labels.previous}"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7-7-7 7 7 7"/></svg></button>
+        <button id="gallery-next" type="button" aria-label="${labels.next}"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button></div></div></div>
+    `;
     const frame=$('gallery-frame'),img=$('gallery-img');
     let i=0,opened,scale=1,x=0,y=0;
     let gesture=null;const pointers=new Map();
