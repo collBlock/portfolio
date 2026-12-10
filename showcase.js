@@ -84,7 +84,7 @@
   update();
 }
 {
-  const filters=document.getElementById('work-filters');
+  const filters=document.getElementById('work-filters'), reset=document.getElementById('work-reset');
   const key='portfolio-catalog-v1',returnKey=key+'-return';
   const read=()=>{try{return JSON.parse(sessionStorage.getItem(key))||{}}catch{return {}}};
   const save=v=>{try{sessionStorage.setItem(key,JSON.stringify(v))}catch{}};
@@ -97,6 +97,7 @@
     for(const b of btns)b.setAttribute('aria-pressed',String(b.dataset.filter==='all'?!selected.some(Boolean):selected.includes(b.dataset.filter)));
     document.getElementById('filter-count').textContent='Работ в подборке: '+n+' из '+cards.length;
     document.getElementById('work-empty').hidden=!!n;
+    if(reset)reset.hidden=!selected.some(Boolean);
   }
   filters.hidden=false;
   btns.forEach(b=>b.onclick=()=>{
@@ -104,6 +105,11 @@
     if(k===-1)selected.fill(null);else selected[k]=selected[k]===t?null:t;
     apply();save({...read(),filters:selected});
   });
+  if(reset)reset.onclick=()=>{
+    const focusTarget=filters.querySelector('button[aria-pressed="true"]');
+    selected.fill(null);apply();save({...read(),filters:selected});
+    focusTarget?.focus({preventScroll:true});
+  };
   for (const card of cards){
     const a=card.querySelector('.project');
     a.addEventListener('click',e=>{

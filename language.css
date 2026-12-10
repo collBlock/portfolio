@@ -21,6 +21,25 @@
   border-color: var(--color-accent-text);
   color: var(--ink);
 }
+@media (max-width: 650px) {
+  .lang-switch {
+    position: relative;
+    border-color: transparent;
+    font-size: .6875rem;
+  }
+  .lang-switch::before {
+    content: "";
+    position: absolute;
+    inset: 8px 7px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-1);
+    pointer-events: none;
+  }
+  .lang-switch:hover, .lang-switch:focus-visible { border-color: transparent; }
+  .lang-switch:hover::before, .lang-switch:focus-visible::before {
+    border-color: var(--color-accent-text);
+  }
+}
 @media (min-width: 741px) and (max-width: 900px) {
   .top {
     grid-template-columns: minmax(0, 1fr) auto;

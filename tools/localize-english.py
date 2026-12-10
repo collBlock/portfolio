@@ -12,6 +12,7 @@ DICTIONARY = """
 Колорист|Colorist
 колорист|colorist
 К содержанию|Skip to content
+Сбросить|Reset
 Навигация|Main navigation
 Работы|Work
 Фильмография|Filmography
@@ -38,7 +39,7 @@ DICTIONARY = """
 Тёмное|Dark
 Тёплое|Warm
 Холодное|Cool
-Работ с таким сочетанием нет. Нажмите «Все работы», чтобы сбросить фильтры.|No projects match these filters. Select “All Work” to reset them.
+Работ с таким сочетанием нет. Попробуйте поменять или сбросить фильтры.|No projects match. Try changing or resetting the filters.
 Управление избранными кадрами|Featured stills controls
 Предыдущий кадр|Previous still
 Следующий кадр|Next still
@@ -343,7 +344,7 @@ def switch(s, path, lang):
     s,n = re.subn(r'(<a class="toplink" [\s\S]*?</a>)',lambda m:'<div class="top-actions">'+link+m[0]+'</div>',s,count=1)
     assert n == 1, path
     prefix = '../' * (path.count('/') + (lang == 'en'))
-    return s.replace('</head>', f'\n<link rel="stylesheet" href="{prefix}language.css">\n</head>',1)
+    return s.replace('</head>', f'\n<link rel="stylesheet" href="{prefix}language.css?v=compact-20261210">\n</head>',1)
 
 def translate(s, path, pages):
     folder = pos.dirname(path)
@@ -423,6 +424,25 @@ CSS = '''/* Language switch shares the existing contact column. */
   border-color: var(--color-accent-text);
   color: var(--ink);
 }
+@media (max-width: 650px) {
+  .lang-switch {
+    position: relative;
+    border-color: transparent;
+    font-size: .6875rem;
+  }
+  .lang-switch::before {
+    content: "";
+    position: absolute;
+    inset: 8px 7px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-1);
+    pointer-events: none;
+  }
+  .lang-switch:hover, .lang-switch:focus-visible { border-color: transparent; }
+  .lang-switch:hover::before, .lang-switch:focus-visible::before {
+    border-color: var(--color-accent-text);
+  }
+}
 @media (min-width: 741px) and (max-width: 900px) {
   .top {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -447,7 +467,7 @@ def generate():
         ru=(ROOT/path).read_text(encoding='utf-8')
         # Strip only our own enhancements so the command can be rerun on updated Russian copy.
         ru=re.sub(r'\n<link rel="alternate" hreflang="(?:ru|en|x-default)" href="[^"]+">','',ru)
-        ru=re.sub(r'\n<link rel="stylesheet" href="(?:\.\./)*language\.css">\n','',ru)
+        ru=re.sub(r'\n<link rel="stylesheet" href="(?:\.\./)*language\.css(?:\?[^"]*)?">\n','',ru)
         ru=re.sub(r'<div class="top-actions"><a class="lang-switch" [^>]+>EN</a>(<a class="toplink" [\s\S]*?</a>)</div>',r'\1',ru,count=1)
         files[path]=switch(ru,path,'ru')
         files['en/'+path]=switch(translate(ru,path,set(paths)),path,'en')
