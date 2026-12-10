@@ -344,7 +344,7 @@ def switch(s, path, lang):
     s,n = re.subn(r'(<a class="toplink" [\s\S]*?</a>)',lambda m:'<div class="top-actions">'+link+m[0]+'</div>',s,count=1)
     assert n == 1, path
     prefix = '../' * (path.count('/') + (lang == 'en'))
-    return s.replace('</head>', f'\n<link rel="stylesheet" href="{prefix}language.css?v=scroll-header-20261210">\n<script defer src="{prefix}scroll-header.js?v=1"></script>\n</head>',1)
+    return s.replace('</head>', f'\n<link rel="stylesheet" href="{prefix}language.css?v=swipe-header-20261210">\n<script defer src="{prefix}scroll-header.js?v=2"></script>\n</head>',1)
 
 def translate(s, path, pages):
     folder = pos.dirname(path)
@@ -430,11 +430,12 @@ CSS = '''/* Language switch shares the existing contact column. */
     position: sticky;
     top: 0;
     z-index: 5;
-    transition: transform 180ms ease-out;
+    transition: transform 120ms ease-out;
   }
   header.top[data-scrolled] { background: #090b0e; }
   header.top[data-header-hidden]:not(:has(:focus-visible)) {
     transform: translateY(calc(-100% - 1px));
+    transition-duration: 180ms;
     pointer-events: none;
   }
   .lang-switch {

@@ -27,11 +27,12 @@
     position: sticky;
     top: 0;
     z-index: 5;
-    transition: transform 180ms ease-out;
+    transition: transform 120ms ease-out;
   }
   header.top[data-scrolled] { background: #090b0e; }
   header.top[data-header-hidden]:not(:has(:focus-visible)) {
     transform: translateY(calc(-100% - 1px));
+    transition-duration: 180ms;
     pointer-events: none;
   }
   .lang-switch {

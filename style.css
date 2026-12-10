@@ -707,9 +707,11 @@ html:has(dialog[open]) { overflow: hidden; }
   padding: 7px max(10px, env(safe-area-inset-right)) 7px max(10px, env(safe-area-inset-left));
 }
 .gallery-head { padding-top: max(7px, env(safe-area-inset-top)); }
-.gallery-controls { justify-content: center; gap: clamp(12px, 3vw, 22px); padding-bottom: max(7px, env(safe-area-inset-bottom)); font-size: var(--text-small); font-variant-numeric: tabular-nums; }
+.gallery-controls { padding-bottom: max(7px, env(safe-area-inset-bottom)); font-size: var(--text-small); font-variant-numeric: tabular-nums; }
 .gallery-head h2 { font-size: var(--text-h3); line-height: 1.15; overflow-wrap: anywhere; }
-#gallery-count { min-inline-size: 7ch; text-align: center; white-space: nowrap; }
+.gallery-controls > div { display: flex; gap: 3px; }
+.gallery-controls > .gallery-zoom { display: none !important; }
+#gallery-count { white-space: nowrap; }
 .gallery-controls .icon { width: 20px; height: 20px; }
 
 .gallery-head button, .gallery-controls button {
