@@ -972,7 +972,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .showcase-image img { mask-image: linear-gradient(#000 76%, transparent); }
   .showcase-image img[data-frame="pitch"] { object-position: 23% 50%; }
   .showcase-image img[data-frame="v-serdtse"] { object-position: 58% 50%; }
-  .showcase-image img[data-frame="pieta"] { height: calc(var(--compact-frame-height) * .68); object-position: 17% 50%; }
+  .showcase-image img[data-frame="pieta"] { height: calc(var(--compact-frame-height) * .68); object-position: 53% 50%; }
   .showcase-image img[data-frame="kino-reels"] { object-position: 59% 50%; }
   .showcase-image img[data-frame="davai-miritsya"] { object-position: 39% 48%; }
   .showcase-foot {
@@ -1037,6 +1037,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .grid article:last-child:nth-child(odd) { grid-column: auto; justify-content: initial; }
   .grid article:last-child:nth-child(odd) .project { width: auto; }
   .tile { aspect-ratio: 1.7 / 1; }
+  .project[href="projects/pieta.html"] .tile img { object-position: 68% 50%; }
   .project-row { padding: 12px 8px 10px; }
 
   .about-layout, .case-title .section-top { grid-template-columns: minmax(0, 1fr); }
