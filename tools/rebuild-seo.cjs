@@ -46,7 +46,7 @@ for (const [pattern,tag] of [
 }
 put(prepFile,prepHead+prepHtml.slice(headEnd));
 put('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...all,prepPath].map(f=>'  <url><loc>'+e(abs(f==='index.html'?'':f))+'</loc></url>').join('\n')+'\n</urlset>\n');
-put('robots.txt','User-agent: *\nAllow: /\nSitemap: '+abs('sitemap.xml')+'\n');
+put('robots.txt','User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: *\nAllow: /\nSitemap: '+abs('sitemap.xml')+'\n');
 if(process.argv.includes('--check')){for(const [p,s] of writes)assert(read(p)===s,'Generated file differs: '+p);}
 else for(const [p,s] of writes)fs.writeFileSync(path.join(root,p),s,'utf8');
 console.log(writes.size+' files verified for '+base.href);
