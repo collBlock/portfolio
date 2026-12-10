@@ -1019,7 +1019,7 @@ html:has(dialog[open]) { overflow: hidden; }
     gap: var(--space-2);
     width: min(100%, 28rem);
   }
-  .work-reset:not([hidden]) {
+  .work-reset {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -1036,12 +1036,19 @@ html:has(dialog[open]) { overflow: hidden; }
     text-underline-offset: .22em;
     cursor: pointer;
   }
+  /* Reserve the reset slot, including while it is unavailable. */
+  .work-reset[hidden] {
+    display: inline-flex !important;
+    visibility: hidden;
+  }
   .work-filters > div:not([role="group"]) { display: none; }
   .work-filters > div[role="group"] {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     border: 1px solid var(--line);
     border-radius: var(--radius-2);
+    padding: 2px;
+    gap: 2px;
     background: var(--panel);
     box-shadow: none;
     backdrop-filter: none;
@@ -1049,10 +1056,13 @@ html:has(dialog[open]) { overflow: hidden; }
   .work-filters button, .work-filters > div[role="group"] button:first-child,
   .work-filters > div[role="group"] button:last-child {
     min-width: 44px;
-    padding-inline: 3px;
-    border-radius: 0;
+    padding-inline: 2px;
+    border-radius: var(--radius-1);
     font-size: var(--text-small);
   }
+  .work-filters > div[role="group"] button + button { box-shadow: none; }
+  .work-filters > div[role="group"] button[aria-pressed="true"] { box-shadow: none; }
+  #work .grid { overflow-anchor: none; }
 
   .grid { grid-template-columns: minmax(0, 1fr); --gap: var(--space-4); }
   .grid article { grid-column: auto; }

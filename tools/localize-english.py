@@ -344,7 +344,7 @@ def switch(s, path, lang):
     s,n = re.subn(r'(<a class="toplink" [\s\S]*?</a>)',lambda m:'<div class="top-actions">'+link+m[0]+'</div>',s,count=1)
     assert n == 1, path
     prefix = '../' * (path.count('/') + (lang == 'en'))
-    return s.replace('</head>', f'\n<link rel="stylesheet" href="{prefix}language.css?v=compact-20261210">\n</head>',1)
+    return s.replace('</head>', f'\n<link rel="stylesheet" href="{prefix}language.css?v=scroll-header-20261210">\n<script defer src="{prefix}scroll-header.js?v=1"></script>\n</head>',1)
 
 def translate(s, path, pages):
     folder = pos.dirname(path)
@@ -425,6 +425,18 @@ CSS = '''/* Language switch shares the existing contact column. */
   color: var(--ink);
 }
 @media (max-width: 650px) {
+  html { scroll-padding-top: var(--mobile-header-height, 0px); }
+  header.top[data-scroll-header] {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    transition: transform 180ms ease-out;
+  }
+  header.top[data-scrolled] { background: #090b0e; }
+  header.top[data-header-hidden]:not(:has(:focus-visible)) {
+    transform: translateY(calc(-100% - 1px));
+    pointer-events: none;
+  }
   .lang-switch {
     position: relative;
     border-color: transparent;
@@ -467,7 +479,7 @@ def generate():
         ru=(ROOT/path).read_text(encoding='utf-8')
         # Strip only our own enhancements so the command can be rerun on updated Russian copy.
         ru=re.sub(r'\n<link rel="alternate" hreflang="(?:ru|en|x-default)" href="[^"]+">','',ru)
-        ru=re.sub(r'\n<link rel="stylesheet" href="(?:\.\./)*language\.css(?:\?[^"]*)?">\n','',ru)
+        ru=re.sub(r'\n<link rel="stylesheet" href="(?:\.\./)*language\.css(?:\?[^"]*)?">\n(?:<script defer src="(?:\.\./)*scroll-header\.js(?:\?[^"]*)?"></script>\n)?','',ru)
         ru=re.sub(r'<div class="top-actions"><a class="lang-switch" [^>]+>EN</a>(<a class="toplink" [\s\S]*?</a>)</div>',r'\1',ru,count=1)
         files[path]=switch(ru,path,'ru')
         files['en/'+path]=switch(translate(ru,path,set(paths)),path,'en')
