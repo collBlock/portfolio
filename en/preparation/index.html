@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07080a">
+<title>Preparing a project for color grading | Sananda Dolgopyatov</title>
+<meta name="description" content="Sananda Dolgopyatov’s guide to preparing trimmed media and a reference video in DaVinci Resolve.">
+<link rel="canonical" href="https://sananda.ru/en/preparation/">
+<link rel="alternate" hreflang="ru" href="https://sananda.ru/preparation/">
+<link rel="alternate" hreflang="en" href="https://sananda.ru/en/preparation/">
+<link rel="alternate" hreflang="x-default" href="https://sananda.ru/preparation/">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/icons/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../../assets/icons/apple-touch-icon.png" sizes="180x180">
+<link rel="stylesheet" href="../../style.css?v=glass-release-20261210">
+<script defer src="../prep.js?v=1"></script>
+
+<link rel="stylesheet" href="../../language.css">
+</head>
+<body class="prep">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top wrap">
+  <a href="../index.html" class="brand" aria-label="Sananda Dolgopyatov, home"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M22.88 6.17A12 12 0 1 0 22.88 25.83" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" class="mark-accent" fill="currentColor"/></svg><span>Sananda<br>Dolgopyatov</span></a>
+  <nav class="site-nav glass" aria-label="Main navigation">
+    <a href="../index.html#work">Work</a>
+    <a href="../index.html#credits">Filmography</a>
+    <a href="index.html" aria-current="page">Project Prep</a>
+    <a href="../index.html#about">About</a>
+  </nav>
+  <div class="top-actions"><a class="lang-switch" href="../../preparation/" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a><a class="toplink" href="https://t.me/collblock" target="_blank" rel="noopener">
+    <span class="contact-long">Get in touch</span><span class="contact-short">Contact</span><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>
+  </a></div>
+</header>
+<main id="main" class="prep-page" tabindex="-1">
+  <div class="wrap">
+    <a class="prep-back" href="../index.html"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m5 5-5-5 5-5"/></svg>Back to home</a>
+    <div class="prep-layout">
+      <div class="prep-head">
+        <p class="eyebrow">Project Prep</p>
+        <h1>How to hand off a project for color grading</h1>
+      </div>
+      <ol class="prep-steps" role="list">
+        <li>
+          <div class="prep-step">
+            <h2>Project copy</h2>
+            <p>Duplicate your project and gather the original media in one folder. Send the copy for grading and keep the original.</p>
+          </div>
+        </li>
+        <li class="prep-material">
+          <div class="prep-step">
+            <h2>Media</h2>
+            <p>Choose how you’d like to send the media:</p>
+            <div class="prep-options" role="group" aria-label="Media delivery options">
+              <button type="button" class="prep-option" data-material="trims" aria-pressed="true" aria-controls="material-detail">
+                <span class="prep-option-title">Trimmed media</span>
+                <span class="prep-option-sub">used clips with handles</span>
+              </button>
+              <button type="button" class="prep-option" data-material="sources" aria-pressed="false" aria-controls="material-detail">
+                <span class="prep-option-title">All source media</span>
+                <span class="prep-option-sub">media folder + project</span>
+              </button>
+              <button type="button" class="prep-option" data-material="montage" aria-pressed="false" aria-controls="material-detail">
+                <span class="prep-option-title">Flattened edit</span>
+                <span class="prep-option-sub">one file</span>
+              </button>
+            </div>
+            <p class="prep-hint">Check that all the files are included.</p>
+          </div>
+
+          <div class="prep-guide" id="material-detail" aria-live="polite" aria-atomic="true">
+            <p class="eyebrow" id="material-eyebrow">Guide</p>
+            <h2 id="material-title">How to trim media in DaVinci Resolve</h2>
+            <p id="material-text">Step by step: duplicate the project, trim the media with Media Management, and export a reference video with burned-in timecode.</p>
+            <a class="prep-guide-link" id="material-link" href="https://teletype.in/@collblock/short-guide-trims_3" target="_blank" rel="noopener">Read the guide (in Russian)<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+            <p class="prep-status" id="material-status" hidden></p>
+          </div>
+        </li>
+        <li>
+          <div class="prep-step">
+            <h2>Reference video</h2>
+            <p>Export a reference with burned-in timecode so we can verify the cut and shot versions.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <section class="prep-cta" aria-labelledby="prep-cta-title">
+      <div>
+        <h2 id="prep-cta-title">Questions about the handoff?</h2>
+        <p>Message me on Telegram and I’ll help you figure out what to send for your project.</p>
+      </div>
+      <a class="cta" href="https://t.me/collblock" target="_blank" rel="noopener">Message me on Telegram<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="bottom">
+      <span>Sananda Dolgopyatov · Colorist</span>
+      <div>
+        <a href="https://www.imdb.com/name/nm18928225/" target="_blank" rel="noopener">IMDb<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+        <a href="../index.html">Back to home<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-5 5 5-5 5 5"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
