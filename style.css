@@ -917,7 +917,7 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 650px) {
   :root { --space-section: clamp(52px, 12vw, 72px); }
 
-  .top { gap: var(--space-1); }
+  .top { gap: var(--space-1); padding-block-start: calc(var(--space-2) + 10px); }
   .site-nav {
     padding: 0;
     border: 0;
@@ -975,7 +975,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .showcase-image img[data-frame="v-serdtse"] { object-position: 58% 50%; }
   .showcase-image img[data-frame="pieta"] { height: calc(var(--compact-frame-height) * .68); object-position: 53% 50%; }
   .showcase-image img[data-frame="kino-reels"] { object-position: 59% 50%; }
-  .showcase-image img[data-frame="davai-miritsya"] { object-position: 39% 48%; }
+  .showcase-image img[data-frame="staya"] { object-position: 25% 50%; }
   .showcase-foot {
     flex-direction: row;
     align-items: center;

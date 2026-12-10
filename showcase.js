@@ -6,7 +6,7 @@
     ["Питч","pitch","assets/projects/pitch/01.avif",1920,1080,"Двое мужчин разговаривают в офисном коридоре, один в фиолетовом шарфе","Короткий метр"],
     ["Киноэтюды","kino-reels","assets/projects/v-kredit/01.avif",1600,670,"Женщина за столом у большого окна с растениями","Подборка кадров"],
     ["No Sides","no-sides","assets/projects/aaron/02.avif",1600,670,"Крупный план мужчины на фоне серого неба и металлических перил","Короткий метр"],
-    ["НГУЕН · Давай мириться","davai-miritsya","assets/projects/selected/mirit-sya-3e84fb23aab6e0a5e0b2.avif",1600,670,"Мужчина у жёлтых поручней в салоне городского транспорта","Музыкальный клип"]
+    ["НГУЕН · Стая","staya","assets/projects/staya/01.avif",1600,670,"Саша Нгуен у окна машины на фоне золотого заката","Музыкальный клип"]
   ];
   const byId=id=>document.getElementById(id);
   const link=byId('showcase-link'), title=byId('showcase-title'),toggle=byId('showcase-toggle'), count=byId('showcase-count'),controls=byId('showcase-controls');
