@@ -138,7 +138,7 @@ DICTIONARY = """
  из | of\u0020
 Работ в подборке: |Projects shown:\u0020
 Открыть проект «В сердце»|Open project: V serdtse
-КОРОТКИЙ МЕТР · неофициальный грейд|SHORT FILM · unofficial grade
+ЭТЮД · неофициальный грейд|FILM STUDY · unofficial grade
 ПОДБОРКА КАДРОВ · цветокоррекция|SELECTED STILLS · color grading
 РЕПОРТАЖ · цветокоррекция|EVENT COVERAGE · color grading
 · короткий метр · цветокоррекция|· short film · color grading
@@ -153,7 +153,7 @@ DICTIONARY = """
 В тёмном интерьере красный неон и куртка выделяются на фоне холодного света.|Red neon and a red jacket stand out against cool light in a dark interior.
 От золотого заката к холодным сумеркам и огням ночного города.|From golden sunset to cool dusk and the lights of the city at night.
 Открытое небо и тёплая земля задают палитру дневных сцен.|Open skies and warm earth set the palette for the daytime scenes.
-Неофициальная версия цветокоррекции короткометражного фильма. Кадры с янтарным светом, мягкими полутонами и глубокими тенями.|An unofficial grade for a short film, with amber light, soft midtones, and deep shadows.
+Неофициальная версия цветокоррекции этюда. Кадры с янтарным светом, мягкими полутонами и глубокими тенями.|An unofficial grade for a film study, with amber light, soft midtones, and deep shadows.
 Неофициальная версия цветокоррекции. Тёплый свет выделяет лицо на тёмном фоне.|An unofficial grade. Warm light picks out a face against a dark background.
 Приглушённая палитра сохраняет полумрак, локальный свет выделяет лицо.|A muted palette holds the room in near-darkness, with a pool of light picking out the face.
 Прохладная офисная палитра, сдержанный контраст и фиолетовый шарф как акцент.|A cool office palette, restrained contrast, and a purple scarf as the color accent.
