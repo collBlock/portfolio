@@ -75,7 +75,7 @@ DICTIONARY = """
 Миша Выше|Misha Vyshe
 По полям|Po polyam
 Неудобная встреча|Neudobnaya vstrecha
-Цветовая проба|Color Study
+Двое на качелях|Two on a Swing
 Цветовые пробы|Color Studies
 Репортажная съёмка для СберБанка|Event Coverage for SberBank
 Зависимые|Zavisimye
