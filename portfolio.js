@@ -33,19 +33,44 @@ const small=matchMedia('(max-width:740px)');
 if($('#collection')){
  const nav=$('#nav'),slides=all('#strip button'),cards=all('.tile'),filters=all('#filters button');
  let selected=[],slide=0,wanted=0,request=0;
- const scenes=all('#background .scene');
+ const everyScene=all('#background .scene'),scenes=everyScene.filter(el=>!el.hasAttribute('data-mobile-only'));
+ const alternateScenes=new Map(everyScene.filter(el=>el.hasAttribute('data-mobile-only')).map(el=>[Number(el.dataset.mobileOnly),el]));
+ const desktopURLs=new Map([...alternateScenes.keys()].map(n=>[n,slides[n].dataset.url]));
+ const activeScene=()=>everyScene.find(el=>el.classList.contains('on'));
+ const frameFor=n=>small.matches&&alternateScenes.has(n)?alternateScenes.get(n):scenes[n];
+ const thumbFor=(n,mobile)=>slides[n]?.querySelector(mobile?'.hero-mobile-thumb img':'.hero-desktop-thumb img');
+ async function loadThumb(n,mobile){
+  const el=thumbFor(n,mobile);if(!el)return;
+  el.loading='eager';await el.decode();if(!el.complete||!el.naturalWidth)throw Error('Thumbnail did not decode');
+ }
+ function syncAlternateThumb(n,mobile){
+  const button=slides[n];if(!alternateScenes.has(n)||!button)return;
+  button.dataset.thumbMobile=String(mobile);
+  button.dataset.url=mobile?button.dataset.mobileUrl:desktopURLs.get(n);
+ }
+ function prepareAlternateThumbs(){
+  const mobile=small.matches;
+  for(const n of alternateScenes.keys()){
+   if(slide===n&&activeScene()!==frameFor(n))continue;
+   loadThumb(n,mobile).then(()=>{
+    if(small.matches===mobile&&(slide!==n||activeScene()===frameFor(n)))syncAlternateThumb(n,mobile);
+   }).catch(()=>{});
+  }
+ }
  const heroStatus=document.createElement('span');heroStatus.id='hero-status';heroStatus.setAttribute('role','status');$('#top').append(heroStatus);
  const decoded=new WeakSet();const tasks=new WeakMap();
- function pending(n){
-  slides.forEach((b,j)=>{if(j===n&&n!==slide)b.dataset.pending='true';else delete b.dataset.pending});
-  $('#background').setAttribute('aria-busy',String(n!==slide));
+ function pending(n,waiting){
+  slides.forEach((b,j)=>{if(j===n&&waiting)b.dataset.pending='true';else delete b.dataset.pending});
+  $('#background').setAttribute('aria-busy',String(waiting));
  }
- function commit(n){
+ function commit(n,frame){
   slide=wanted=n;
-  scenes.forEach((el,j)=>{el.classList.toggle('on',j===n);el.setAttribute('aria-hidden',String(j!==n))});
+  everyScene.forEach(el=>{el.classList.toggle('on',el===frame);el.setAttribute('aria-hidden',String(el!==frame))});
+  if(alternateScenes.has(n))syncAlternateThumb(n,frame===alternateScenes.get(n));
+  prepareAlternateThumbs();
   slides.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));
   const a=$('#project');a.href=slides[n].dataset.url;a.firstChild.nodeValue=slides[n].dataset.name;
-  pending(n);heroStatus.textContent='';
+  pending(n,false);heroStatus.textContent='';
  }
  function loadScene(el){
   if(decoded.has(el)&&el.complete&&el.naturalWidth)return Promise.resolve();
@@ -66,18 +91,19 @@ if($('#collection')){
  }
  async function choose(i){
   if(!Number.isFinite(i))return;
-  const n=(i+slides.length)%slides.length, token=++request;
-  wanted=n;pending(n);
-  if(n===slide){commit(n);return}
+  const n=(i+slides.length)%slides.length, token=++request,frame=frameFor(n);
+  wanted=n;pending(n,n!==slide||frame!==activeScene());
+  if(n===slide&&frame===activeScene()){commit(n,frame);return}
   try{
-   await loadScene(scenes[n]);
-   if(token===request)commit(n);
+   await Promise.all([loadScene(frame),alternateScenes.has(n)?loadThumb(n,frame===alternateScenes.get(n)):Promise.resolve()]);
+   if(token===request)commit(n,frame);
   }catch(e){
-   if(token===request){wanted=slide;pending(slide);heroStatus.textContent=t('Не удалось загрузить кадр','The still could not load')}
+   if(token===request){wanted=slide;pending(slide,false);heroStatus.textContent=t('Не удалось загрузить кадр','The still could not load')}
   }
  }
- scenes.forEach((el,j)=>el.setAttribute('aria-hidden',String(j!==0)));
- loadScene(scenes[0]).catch(()=>{});
+ everyScene.forEach(el=>el.setAttribute('aria-hidden',String(!el.classList.contains('on'))));
+ loadScene(scenes[0]).catch(()=>{});prepareAlternateThumbs();
+ small.addEventListener('change',()=>{if(alternateScenes.has(slide)||alternateScenes.has(wanted))choose(wanted);else prepareAlternateThumbs()});
  slides.forEach((b,j)=>b.onclick=()=>choose(j));
  $('#nextSlide').onclick=()=>choose(wanted+1);$('#backSlide').onclick=()=>choose(wanted-1);swipe($('#top'),d=>choose(wanted+d));
  function menu(isOpen){
