@@ -359,7 +359,6 @@ footer span{flex-basis:100%}
  .talk-link,.case-watch{font-size:13px;padding:8px 12px}
 }
 @media(max-width:740px){
- #background>picture:nth-child(5)>.scene.on{content:url("assets/cards/pitch-mobile.webp")}
 }
 @media(min-width:741px) and (max-width:850px){#strip .frame{width:6.35vw}.heroBar #browse{font-size:14px;padding-inline:16px;gap:10px}}
 @media(min-width:741px) and (max-width:1150px){
@@ -440,3 +439,53 @@ footer span{flex-basis:100%}
 /* Off-screen cards keep their intrinsic aspect ratio, without painting invisible glass layers. */
 @supports(content-visibility:auto){.tile{content-visibility:auto;contain-intrinsic-size:auto none}}
 @media(max-width:740px){header:not(.scrolled)::before,#filters .glass{backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+
+/* Preserve decoded media and original composition. A <source> has no grid box. */
+picture.media-format>source{display:none!important}
+#portrait{height:auto;object-fit:contain}
+#about>.media-format{display:block;min-width:0}
+#background .scene{transition:none;visibility:hidden}
+#background .scene.on{visibility:visible}
+#strip button[data-pending]{opacity:.56}
+#strip button[data-pending][aria-pressed=true]{opacity:1}
+#hero-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* Mobile home: a cinema frame, its rail and identity are separate, never layered
+   over the subjects. Explicit positions keep the meaningful composition. */
+@media(max-width:740px){
+ #top{display:flex;flex-direction:column;height:auto;min-height:0;padding:68px 0 0;background:#090a0d}
+ #background{position:relative;inset:auto;z-index:0;order:0;isolation:isolate;width:100%;height:auto;
+   aspect-ratio:16/9;overflow:hidden;background:#08090b}
+ #background .scene{position:absolute;inset:0;width:100%;height:100%;z-index:0;
+   object-fit:contain;object-position:50% 50%;content:normal;filter:none}
+ #background>picture:nth-child(1)>.scene{object-fit:cover;object-position:58% 50%}
+ #background>picture:nth-child(2)>.scene{object-fit:cover;object-position:61% 50%}
+ #background>picture:nth-child(3)>.scene{object-fit:cover;object-position:83% 50%}
+ #background>picture:nth-child(4)>.scene{object-position:50% 50%}
+ #background>picture:nth-child(5)>.scene{object-position:50% 50%;content:normal}
+ #background>picture:nth-child(6)>.scene{object-position:55% 50%}
+ #background>picture:nth-child(7)>.scene{object-position:50% 50%}
+ #top .shade{display:none}
+ header:not(.scrolled):before{opacity:1;background:#090a0d}
+ .heroBar{order:1;position:relative;inset:auto;margin:12px var(--x) 0}
+ .heroCopy{order:2;position:relative;inset:auto;left:auto;top:auto;bottom:auto;
+   margin:24px var(--x) 24px;transform:none;text-shadow:none}
+ .heroCopy h1{font-size:clamp(34px,10.8vw,60px);line-height:1.04}
+ #subtitle{font-size:clamp(15px,3.8vw,18px);max-width:38ch;margin-top:12px;text-shadow:none}
+ #work{padding-top:26px}
+ #strip .frame{height:clamp(44px,11vw,62px)}
+ .arrows button{height:44px;width:44px}
+ #collection .tile,#collection .tile:last-child:nth-child(odd):not(:only-child){aspect-ratio:auto}
+ #collection .tile>picture>img{position:relative;inset:auto;z-index:auto;width:100%;height:auto;
+   max-height:60svh;object-fit:contain;background:#090a0d}
+ #collection .tile:after{display:none}
+ #collection .tile .caption{position:relative;inset:auto;padding:12px 14px;min-height:66px;text-shadow:none}
+ #collection .tile .caption b{font-size:19px}
+ #collection .tile .caption small{color:#bac1cb}
+ #about>.media-format{width:100%}
+}
+@media(min-width:741px){
+ #about>.media-format{grid-column:2;grid-row:1;align-self:center}
+ #about>.bio{grid-column:1;grid-row:1}
+}

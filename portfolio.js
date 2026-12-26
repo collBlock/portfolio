@@ -32,15 +32,54 @@ document.addEventListener('pointermove',ev=>{
 const small=matchMedia('(max-width:740px)');
 if($('#collection')){
  const nav=$('#nav'),slides=all('#strip button'),cards=all('.tile'),filters=all('#filters button');
- let selected=[],slide=0;
- function choose(i){
-  slide=(i+slides.length)%slides.length;
-  slides.forEach((b,j)=>b.setAttribute('aria-pressed',j===slide));
-  all('.scene').forEach((el,j)=>{if(j===slide&&el.dataset.lazyCover){setFrameSource(el,el.dataset.original);delete el.dataset.lazyCover}el.classList.toggle('on',j===slide);el.setAttribute('aria-hidden',j!==slide)});
-  const a=$('#project');a.href=slides[slide].dataset.url;a.firstChild.nodeValue=slides[slide].dataset.name;
+ let selected=[],slide=0,wanted=0,request=0;
+ const scenes=all('#background .scene');
+ const heroStatus=document.createElement('span');heroStatus.id='hero-status';heroStatus.setAttribute('role','status');$('#top').append(heroStatus);
+ const decoded=new WeakSet();const tasks=new WeakMap();
+ function pending(n){
+  slides.forEach((b,j)=>{if(j===n&&n!==slide)b.dataset.pending='true';else delete b.dataset.pending});
+  $('#background').setAttribute('aria-busy',String(n!==slide));
  }
+ function commit(n){
+  slide=wanted=n;
+  scenes.forEach((el,j)=>{el.classList.toggle('on',j===n);el.setAttribute('aria-hidden',String(j!==n))});
+  slides.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===n)));
+  const a=$('#project');a.href=slides[n].dataset.url;a.firstChild.nodeValue=slides[n].dataset.name;
+  pending(n);heroStatus.textContent='';
+ }
+ function loadScene(el){
+  if(decoded.has(el)&&el.complete&&el.naturalWidth)return Promise.resolve();
+  if(tasks.has(el))return tasks.get(el);
+  const p=(async()=>{
+   if(el.dataset.lazyCover){el.loading='eager';setFrameSource(el,el.dataset.original);delete el.dataset.lazyCover}
+   try{await el.decode()}catch(e){
+    // If source selection changes to the compatible image during decode, wait
+    // for the actual resulting resource, never promote a broken image.
+    if(!/\.avif$/i.test(el.dataset.original))throw e;
+    const source=el.parentElement.querySelector('source');if(source)source.remove();
+    el.src=compatibleImage(el.dataset.original);await el.decode();
+   }
+   if(!el.complete||!el.naturalWidth)throw Error('Image did not decode');
+   decoded.add(el)
+  })();
+  tasks.set(el,p);p.finally(()=>tasks.delete(el)).catch(()=>{});return p
+ }
+ async function choose(i){
+  if(!Number.isFinite(i))return;
+  const n=(i+slides.length)%slides.length, token=++request;
+  wanted=n;pending(n);
+  if(n===slide){commit(n);return}
+  try{
+   await loadScene(scenes[n]);
+   if(token===request)commit(n);
+  }catch(e){
+   if(token===request){wanted=slide;pending(slide);heroStatus.textContent=t('Не удалось загрузить кадр','The still could not load')}
+  }
+ }
+ scenes.forEach((el,j)=>el.setAttribute('aria-hidden',String(j!==0)));
+ loadScene(scenes[0]).catch(()=>{});
  slides.forEach((b,j)=>b.onclick=()=>choose(j));
- $('#nextSlide').onclick=()=>choose(slide+1);$('#backSlide').onclick=()=>choose(slide-1);swipe($('#top'),d=>choose(slide+d));
+ $('#nextSlide').onclick=()=>choose(wanted+1);$('#backSlide').onclick=()=>choose(wanted-1);swipe($('#top'),d=>choose(wanted+d));
  function menu(isOpen){
   nav.classList.toggle('open',isOpen);$('#hamb').setAttribute('aria-expanded',isOpen);$('#hamb').innerHTML=icon(isOpen?'close':'menu');
  }
@@ -86,7 +125,7 @@ if($('#collection')){
  document.addEventListener('keydown',e=>{
   if(e.key==='Escape')menu(false);
   if(e.altKey||e.ctrlKey||e.metaKey||!['ArrowRight','ArrowLeft'].includes(e.key))return;
-  if(scrollY<$('#top').offsetHeight*.6){e.preventDefault();choose(slide+(e.key==='ArrowRight'?1:-1))}
+  if(scrollY<$('#top').offsetHeight*.6){e.preventDefault();choose(wanted+(e.key==='ArrowRight'?1:-1))}
  });
  document.addEventListener('click',e=>{
   if(!e.target.closest('.tile,#project'))return;
